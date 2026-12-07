@@ -1,0 +1,8 @@
+env: "development"
+server:
+  port: 4001
+consumer:
+  host: "localhost:9092"
+  groupId: "notificatonConsumer"
+  offsetReset: "earliest"
+  topic: "booking"

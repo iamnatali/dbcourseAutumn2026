@@ -7,6 +7,8 @@
 *.dll
 *.so
 *.dylib
+cmd/api/api
+cmd/notification/notification
 
 # Test binary, built with `go test -c`
 *.test

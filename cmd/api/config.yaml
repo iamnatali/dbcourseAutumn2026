@@ -1,0 +1,20 @@
+env: "development"
+server:
+  port: 4000
+db:
+  host: "localhost"
+  port: 5432
+  dbname: "greenlight"
+  # pgx or gorm
+  client: "pgx" 
+  # client: "gorm" 
+  # should be possible to read from env variable
+  user: "postgres"
+  password: "12345"
+  # performance settings
+  maxOpenConns: 25
+  maxIdleTime: 5m
+producer:
+  host: "localhost:9092"
+booking:
+  topic: "booking"

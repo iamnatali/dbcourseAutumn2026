@@ -2,16 +2,18 @@ package postgres
 
 import (
 	"context"
+	"fmt"
 	"log/slog"
 	"time"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/jackc/pgx/v5/tracelog"
-	"hotel.booking.natali/internal/handlers"
+	"hotel.booking.natali/api"
 )
 
-func NewPool(db_config handlers.DbConfig, logger *slog.Logger) (*pgxpool.Pool, error) {
-	poolConfig, err := pgxpool.ParseConfig(db_config.Dsn)
+func NewPool(db_config api.DbConfig, logger *slog.Logger) (*pgxpool.Pool, error) {
+	dsn := fmt.Sprintf("postgres://%s:%s@%s/%s", db_config.User, db_config.Password, db_config.Host, db_config.Dbname)
+	poolConfig, err := pgxpool.ParseConfig(dsn)
 	if err != nil {
 		return nil, err
 	}

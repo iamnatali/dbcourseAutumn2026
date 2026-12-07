@@ -4,17 +4,23 @@ import (
 	"net/http"
 )
 
-func (app *Application) healthcheckHandler(w http.ResponseWriter, r *http.Request) {
-	data := envelope{
+type HealthCheckApp struct {
+	Env string
+	*SystemLogger
+}
+
+func (app *HealthCheckApp) HealthcheckHandler(w http.ResponseWriter, r *http.Request) {
+	version := "1.0.0"
+	data := Envelope{
 		"status": "available",
 		"system_info": map[string]string{
-			"environment": app.Config.Env,
+			"environment": app.Env,
 			"version":     version,
 		},
 	}
 
-	err := app.writeJSON(w, 200, data, nil)
+	err := WriteJSON(w, 200, data, nil)
 	if err != nil {
-		app.serverErrorResponse(w, r, err)
+		app.ServerErrorResponse(w, r, err)
 	}
 }
